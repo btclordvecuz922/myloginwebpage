@@ -1,0 +1,464 @@
+/* ============================================================
+   style.css — Shared stylesheet for the entire auth system
+   All pages inherit these tokens. Change here = changes everywhere.
+============================================================ */
+
+/* ============================================================
+   EASY CUSTOMIZATION SECTION
+   Swap these variables to restyle the full site instantly.
+============================================================ */
+:root {
+  /* --- Background --- */
+  --bg-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80');
+
+  /* --- Overlay --- */
+  --overlay-color: rgba(10, 20, 30, 0.45);
+
+  /* --- Card --- */
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-blur: 22px;
+  --card-border: rgba(255, 255, 255, 0.22);
+  --card-shadow: rgba(0, 0, 0, 0.35);
+  --card-radius: 22px;
+
+  /* --- Accent / Button --- */
+  --accent-from: #ffffff;
+  --accent-to: #dde8f0;
+  --btn-text: #1a2a35;
+
+  /* --- Text --- */
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --input-underline: rgba(255, 255, 255, 0.5);
+  --input-focus: rgba(255, 255, 255, 0.95);
+
+  /* --- Feedback colors --- */
+  --color-success: rgba(100, 220, 160, 0.9);
+  --color-error:   rgba(255, 110, 110, 0.9);
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+/* ============================================================
+   FULL-SCREEN BACKGROUND
+============================================================ */
+body {
+  min-height: 100vh;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-color);
+  z-index: 0;
+}
+
+/* ============================================================
+   CARD — GLASSMORPHISM
+============================================================ */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(160%);
+
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow:
+    0 8px 40px var(--card-shadow),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+
+  padding: 3rem 2.6rem 2.6rem;
+  color: var(--text-primary);
+
+  animation: fadeSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ============================================================
+   BACK BUTTON (register / forgot pages)
+============================================================ */
+.back-btn {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+.back-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+
+.back-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.07);
+}
+
+.back-btn:hover svg {
+  transform: translateX(-3px);
+}
+
+/* ============================================================
+   HEADING
+============================================================ */
+.card__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-bottom: 2.4rem;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   FORM FIELDS
+============================================================ */
+.field {
+  margin-bottom: 1.8rem;
+  position: relative;
+}
+
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="email"] {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--input-underline);
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  padding: 0.45rem 2.2rem 0.6rem 0.1rem; /* right padding for eye icon */
+  caret-color: white;
+  transition: border-color 0.3s ease;
+}
+
+.field input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+/* Animated underline on focus */
+.field::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--input-focus);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.field:focus-within::after {
+  width: 100%;
+}
+
+/* Password toggle eye icon */
+.eye-toggle {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0.55rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.eye-toggle:hover { color: var(--text-primary); }
+
+.eye-toggle svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* ============================================================
+   REMEMBER ME + FORGOT PASSWORD ROW
+============================================================ */
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.remember input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.remember input[type="checkbox"]:checked {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.remember input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #1a2a35;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.forgot-link {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.forgot-link:hover { color: var(--text-primary); }
+
+/* ============================================================
+   PRIMARY BUTTON
+============================================================ */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  color: var(--btn-text);
+  border: none;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    opacity 0.2s ease;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+  margin-bottom: 1.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: scale(1.03) translateY(-1px);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner inside button */
+.btn-primary .spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(26,42,53,0.3);
+  border-top-color: #1a2a35;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   FOOTER LINK (register / login switch)
+============================================================ */
+.footer-text {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-text a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 400;
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-text a:hover { border-color: rgba(255,255,255,0.9); }
+
+/* ============================================================
+   TOAST / FEEDBACK MESSAGE
+============================================================ */
+.toast {
+  position: fixed;
+  top: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  z-index: 999;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast.success { background: rgba(30, 90, 60, 0.75); }
+.toast.error   { background: rgba(100, 30, 30, 0.75); }
+
+/* ============================================================
+   INLINE FIELD ERROR
+============================================================ */
+.field-error {
+  font-size: 0.72rem;
+  color: var(--color-error);
+  margin-top: 0.35rem;
+  letter-spacing: 0.04em;
+  display: none;
+}
+
+.field.has-error .field-error { display: block; }
+.field.has-error input { border-bottom-color: var(--color-error) !important; }
+
+/* ============================================================
+   DIVIDER
+============================================================ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.4rem 0 1.6rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ============================================================
+   MEDIA QUERIES
+============================================================ */
+@media (max-width: 360px) {
+  .card { padding: 2.2rem 1.5rem 2rem; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 2.4rem 1.8rem 2.2rem; border-radius: 18px; }
+  .options-row { flex-direction: row; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .card { max-width: 420px; }
+}
+
+@media (max-height: 600px) {
+  body { align-items: flex-start; padding: 2rem 1.5rem; }
+}
